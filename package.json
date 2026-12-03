@@ -1,0 +1,67 @@
+{
+  "name": "smpp-pdu",
+  "version": "0.1.0",
+  "description": "SMPP v3.4 PDU encoder and decoder with GSM 7-bit, UCS-2, UDH and message splitting. Zero dependencies, runs in browsers and Node.",
+  "keywords": [
+    "smpp",
+    "smpp-3.4",
+    "smpp-5.0",
+    "pdu",
+    "sms",
+    "smsc",
+    "esme",
+    "gsm-7bit",
+    "gsm0338",
+    "ucs2",
+    "udh",
+    "concatenated-sms",
+    "telecom",
+    "decoder",
+    "encoder"
+  ],
+  "homepage": "https://telcobench.com/tools/smpp-pdu-decoder/",
+  "bugs": "https://github.com/IDNTEQ/smpp-pdu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IDNTEQ/smpp-pdu.git"
+  },
+  "license": "MIT",
+  "author": "IDNTEQ",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./text": {
+      "types": "./dist/text/index.d.ts",
+      "default": "./dist/text/index.js"
+    },
+    "./inspect": {
+      "types": "./dist/inspect/index.d.ts",
+      "default": "./dist/inspect/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "test": "tsc --noEmit && vitest run",
+    "size": "node scripts/size.mjs",
+    "prepublishOnly": "pnpm run build && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
