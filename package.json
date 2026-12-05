@@ -20,7 +20,9 @@
     "encoder"
   ],
   "homepage": "https://telcobench.com/tools/smpp-pdu-decoder/",
-  "bugs": "https://github.com/IDNTEQ/smpp-pdu/issues",
+  "bugs": {
+    "url": "https://github.com/IDNTEQ/smpp-pdu/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/IDNTEQ/smpp-pdu.git"
@@ -50,18 +52,20 @@
     "dist"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
+  "packageManager": "pnpm@11.13.1",
   "scripts": {
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
-    "test": "tsc --noEmit && vitest run",
+    "test": "vitest run",
     "size": "node scripts/size.mjs",
-    "prepublishOnly": "pnpm run build && pnpm test"
+    "prepublishOnly": "pnpm run typecheck && pnpm test && pnpm run build",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^4.1.12"
   }
 }
