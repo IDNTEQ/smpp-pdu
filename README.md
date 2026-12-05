@@ -1,4 +1,4 @@
-# smpp-pdu
+# @idnteq/smpp-pdu
 
 Encode and decode SMPP v3.4 PDUs in TypeScript or JavaScript. No dependencies and no Node `Buffer`: it works on `Uint8Array`, so the same code runs in Node, Deno, Bun and the browser.
 
@@ -24,7 +24,7 @@ Measured with esbuild (`pnpm run size`).
 ## Install
 
 ```sh
-npm install smpp-pdu
+npm install @idnteq/smpp-pdu
 ```
 
 ## Usage
@@ -32,7 +32,7 @@ npm install smpp-pdu
 ### Encode and decode a PDU
 
 ```js
-import { encodePdu, decodePdu, toHex } from "smpp-pdu";
+import { encodePdu, decodePdu, toHex } from "@idnteq/smpp-pdu";
 
 const bytes = encodePdu({
   command: "submit_sm",
@@ -55,7 +55,7 @@ Fields you leave out are sent empty (strings) or as 0 (integers). command_length
 ### Frame a stream and answer errors
 
 ```js
-import { splitPdus, decodePdu, encodePdu, SmppError, toHex } from "smpp-pdu";
+import { splitPdus, decodePdu, encodePdu, SmppError, toHex } from "@idnteq/smpp-pdu";
 
 // Two PDUs arrived, plus the first 2 octets of a third.
 const received = Uint8Array.of(
@@ -85,7 +85,7 @@ try {
 ### TLVs and names
 
 ```js
-import { encodePdu, decodePdu, getTlv, lookupStatus, MESSAGE_STATE } from "smpp-pdu";
+import { encodePdu, decodePdu, getTlv, lookupStatus, MESSAGE_STATE } from "@idnteq/smpp-pdu";
 
 const receipt = decodePdu(encodePdu({
   command: "deliver_sm",
@@ -106,8 +106,8 @@ TLV values are numbers for Integer TLVs, strings for C-Octet Strings and `Uint8A
 ### Text, data_coding and long messages
 
 ```js
-import { encodePdu, toHex } from "smpp-pdu";
-import { encodeText, gsm7Length, splitMessage } from "smpp-pdu/text";
+import { encodePdu, toHex } from "@idnteq/smpp-pdu";
+import { encodeText, gsm7Length, splitMessage } from "@idnteq/smpp-pdu/text";
 
 // The euro sign is in the extension table: 2 septets.
 gsm7Length("Price: 10€"); // => 11
@@ -135,8 +135,8 @@ pdus.length; // => 2
 ### Read a received message
 
 ```js
-import { decodePdu, encodePdu } from "smpp-pdu";
-import { readMessage, splitMessage } from "smpp-pdu/text";
+import { decodePdu, encodePdu } from "@idnteq/smpp-pdu";
+import { readMessage, splitMessage } from "@idnteq/smpp-pdu/text";
 
 const [first] = splitMessage("Olá! ".repeat(20), { ref: 9 });
 const pdu = decodePdu(encodePdu({ command: "deliver_sm", sequence_number: 3, ...first }));
@@ -151,8 +151,8 @@ msg.concat; // => { ref: 9, total: 2, seq: 1, source: "udh" }
 ### User Data Header
 
 ```js
-import { toHex } from "smpp-pdu";
-import { buildUdh, concatElement, parseUdh, portElement } from "smpp-pdu/text";
+import { toHex } from "@idnteq/smpp-pdu";
+import { buildUdh, concatElement, parseUdh, portElement } from "@idnteq/smpp-pdu/text";
 
 const udh = buildUdh([portElement(2948, 9200), concatElement(0x1234, 3, 1, true)]);
 toHex(udh); // => "0C05040B8423F0080412340301"
@@ -163,7 +163,7 @@ parseUdh(udh).ports; // => { destination: 2948, originator: 9200 }
 ### Inspect a capture
 
 ```js
-import { readSmppInput, decodeStream } from "smpp-pdu/inspect";
+import { readSmppInput, decodeStream } from "@idnteq/smpp-pdu/inspect";
 
 // Hex as people paste it: spaces, 0x prefixes, Wireshark or tcpdump -X dumps, base64.
 const input = readSmppInput("0x00000010 0x80000004 0x00000058 0x00000005");

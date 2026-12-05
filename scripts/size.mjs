@@ -5,9 +5,9 @@ import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 
 const entries = {
-  "smpp-pdu": "./dist/index.js",
-  "smpp-pdu/text": "./dist/text/index.js",
-  "smpp-pdu/inspect": "./dist/inspect/index.js",
+  "@idnteq/smpp-pdu": "./dist/index.js",
+  "@idnteq/smpp-pdu/text": "./dist/text/index.js",
+  "@idnteq/smpp-pdu/inspect": "./dist/inspect/index.js",
   "smpp-pdu + smpp-pdu/text": null,
 };
 

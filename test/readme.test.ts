@@ -1,4 +1,4 @@
-// Every ```js example in README.md runs here. Imports from "smpp-pdu" and its
+// Every ```js example in README.md runs here. Imports from "@idnteq/smpp-pdu" and its
 // subpaths are pointed at the sources, and each `expr; // => value` line
 // becomes an assertion that expr deep-equals value.
 import { readFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import * as core from "../src/index.js";
 import * as inspect from "../src/inspect/index.js";
 import * as text from "../src/text/index.js";
 
-const modules: Record<string, unknown> = { "smpp-pdu": core, "smpp-pdu/text": text, "smpp-pdu/inspect": inspect };
+const modules: Record<string, unknown> = { "@idnteq/smpp-pdu": core, "@idnteq/smpp-pdu/text": text, "@idnteq/smpp-pdu/inspect": inspect };
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const blocks = [...readme.matchAll(/```js\n([\s\S]*?)```/g)].map((m) => m[1]);
 
