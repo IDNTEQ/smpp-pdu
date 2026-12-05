@@ -2,22 +2,22 @@
 
 Encode and decode SMPP v3.4 PDUs in TypeScript or JavaScript. No dependencies and no Node `Buffer`: it works on `Uint8Array`, so the same code runs in Node, Deno, Bun and the browser.
 
-It is a codec, not a client. It opens no sockets: give it the bytes from your own connection, test harness or packet capture.
+It doesn't open sockets or manage sessions. You pass it the bytes from your own connection, test harness or packet capture.
 
-- **Every SMPP v3.4 PDU**, both ways: the header, the mandatory body of each command and the optional TLVs, as plain objects with the spec's field names. The SMPP v5.0 TLV and command_status names are included.
-- **Clear errors.** Malformed input throws an `SmppError` that names the field and the offset, and carries the command_status to reply with (`ESME_RINVCMDLEN`, `ESME_RINVCMDID`, `ESME_RINVPARLEN`, ...).
-- **Stream framing.** `splitPdus` cuts a TCP byte stream into whole PDUs on command_length.
-- **`smpp-pdu/text`:** GSM 03.38 7-bit default alphabet with the extension table (packed and unpacked), UCS-2, data_coding, User Data Header parsing and building, and splitting long text into concatenated parts with a UDH or the `sar_*` TLVs.
-- **`smpp-pdu/inspect`:** the annotated decoder behind the online [SMPP PDU decoder](https://telcobench.com/tools/smpp-pdu-decoder/). It never throws, gives every field with its byte offset, explains bitfields and status codes, and reads hex dumps, captured frames and base64.
+- Every SMPP v3.4 PDU, both ways: header, mandatory body and optional TLVs, as plain objects with the spec's field names. SMPP v5.0 TLV and command_status names are included.
+- Malformed input throws an `SmppError` with the field, the offset and the command_status to reply with (`ESME_RINVCMDLEN`, `ESME_RINVCMDID`, `ESME_RINVPARLEN`, ...).
+- `splitPdus` cuts a TCP byte stream into whole PDUs using command_length.
+- `@idnteq/smpp-pdu/text`: GSM 03.38 7-bit default alphabet with the extension table (packed and unpacked), UCS-2, data_coding, User Data Header parsing and building, and splitting long text into concatenated parts with a UDH or the `sar_*` TLVs.
+- `@idnteq/smpp-pdu/inspect`: the annotated decoder used by the online [SMPP PDU decoder](https://telcobench.com/tools/smpp-pdu-decoder/). It doesn't throw, returns every field with its byte offset, describes bitfields and status codes, and reads hex dumps, captured frames and base64.
 
 ESM only, with TypeScript types. `"sideEffects": false`, so bundlers keep only what you import.
 
 | Import | min + gzip |
 |---|---|
-| `smpp-pdu` (whole entry) | 7.3 kB |
+| `@idnteq/smpp-pdu` (whole entry) | 7.3 kB |
 | `{ decodePdu, encodePdu, splitPdus }` only | 4.4 kB |
-| `smpp-pdu/text` | 4.8 kB |
-| `smpp-pdu/inspect` | 16.0 kB |
+| `@idnteq/smpp-pdu/text` | 4.8 kB |
+| `@idnteq/smpp-pdu/inspect` | 16.0 kB |
 
 Measured with esbuild (`pnpm run size`).
 
@@ -177,7 +177,7 @@ result.pdus[0].fields.map((f) => [f.name, f.offset, f.length]); // => [["command
 
 ## API
 
-**`smpp-pdu`**
+**`@idnteq/smpp-pdu`**
 
 | Export | What it does |
 |---|---|
@@ -192,7 +192,7 @@ result.pdus[0].fields.map((f) => [f.name, f.offset, f.length]); // => [["command
 | `TON`, `NPI`, `MESSAGE_STATE`, `USSD_SERVICE_OPS`, `esmMessageType` | Value names. |
 | `SmppError`, `toHex`, `readUintBE` | Error class and byte helpers. |
 
-**`smpp-pdu/text`**
+**`@idnteq/smpp-pdu/text`**
 
 | Export | What it does |
 |---|---|
@@ -205,18 +205,18 @@ result.pdus[0].fields.map((f) => [f.name, f.offset, f.length]); // => [["command
 | `splitMessage`, `readMessage` | Long text to submit_sm parts; a received PDU to text. |
 | `smsSegments`, `charKind`, `gsmLookalikes` | Part count, per-character cost and look-alike characters, as in the [SMS segment calculator](https://telcobench.com/tools/sms-segment-calculator/). |
 
-**`smpp-pdu/inspect`**
+**`@idnteq/smpp-pdu/inspect`**
 
 | Export | What it does |
 |---|---|
 | `decodeStream(bytes, opts?)` | Annotated, never-throwing decode of a stream of PDUs. |
 | `parseDeliveryReceipt(text)` | The `id:... sub:... stat:...` receipt text (v3.4 Appendix B). |
 | `readSmppInput(text)`, `cleanHex`, `decodeBase64` | Pasted hex, hex dumps, captured Ethernet/IP/TCP frames and base64 to bytes. |
-| `decodeEsmClass`, `decodeRegisteredDelivery`, `describePort`, `DLR_STAT` | Plain-language explanations. |
+| `decodeEsmClass`, `decodeRegisteredDelivery`, `describePort`, `DLR_STAT` | Descriptions of esm_class, registered_delivery, port numbers and receipt states. |
 
 ## Online version
 
-The same decoder runs the free [SMPP PDU decoder](https://telcobench.com/tools/smpp-pdu-decoder/) at telcobench.com. Nothing you paste there is uploaded.
+The free [SMPP PDU decoder](https://telcobench.com/tools/smpp-pdu-decoder/) at telcobench.com uses the same code. Nothing you paste there is uploaded.
 
 ## Specifications
 

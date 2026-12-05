@@ -1,6 +1,6 @@
 {
   "name": "@idnteq/smpp-pdu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SMPP v3.4 PDU encoder and decoder with GSM 7-bit, UCS-2, UDH and message splitting. Zero dependencies, runs in browsers and Node.",
   "keywords": [
     "smpp",
